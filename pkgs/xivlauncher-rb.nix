@@ -53,5 +53,7 @@ symlinkJoin {
 
   passthru.unwrapped = xivlauncher-rb-unwrapped;
 
-  inherit (xivlauncher-rb-unwrapped) meta;
+  meta = xivlauncher-rb-unwrapped.meta // {
+    longDescription = "${xivlauncher-rb-unwrapped.meta.longDescription} Package can add proton into the environment. `.override { extraCompatPackages = [ pkgs.proton-ge-bin ]; }`";
+  };
 }

@@ -249,6 +249,7 @@ edenStdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Switch 1 emulator derived from Yuzu and Sudachi";
+    longDescription = "Nightly releases with optional support for PGO and march built optimization.";
     homepage = "https://eden-emu.dev/";
     mainProgram = "eden";
     maintainers = [ { name = "yukei"; } ];

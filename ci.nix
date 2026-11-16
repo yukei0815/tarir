@@ -19,8 +19,21 @@ let
   packagesToUpdate = builtins.filter (
     name: !(builtins.elem name variants) && tarirpkgs.${name} ? updateScript
   ) (builtins.attrNames tarirpkgs);
+
+  # Rendered by site/templates/index.html
+  packageList = map (
+    name:
+    let
+      inherit (tarirpkgs.${name}) version meta;
+    in
+    {
+      inherit name version;
+      inherit (meta) description homepage;
+      longDescription = meta.longDescription or "";
+    }
+  ) (builtins.attrNames tarirpkgs);
 in
 {
-  inherit packagesToUpdate jobs;
+  inherit packagesToUpdate jobs packageList;
 
 }

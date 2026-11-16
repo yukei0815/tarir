@@ -132,6 +132,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Scrollable-tiling Wayland compositor";
+    longDescription = "Fork with extra features such as `tearing-protocol` and `explicit-sync`.";
     homepage = "https://github.com/urayde/niri";
     changelog = "https://github.com/urayde/niri/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
