@@ -1,1 +1,1 @@
-final: prev: import ./default.nix { pkgs = final; inherit (prev) lib; }
+final: prev: import ./packages.nix { pkgs = final; inherit (prev) lib; }

@@ -15,6 +15,8 @@
 
 ## Usage
 
+### Flake
+
 ```nix
 # flake input
 inputs.tarir.url = "github:yukei0815/tarir";
@@ -23,10 +25,15 @@ inputs.tarir.url = "github:yukei0815/tarir";
 tarir.packages.${system}.<name>
 # or with overlay: (May cause cache misses)
 nixpkgs.overlays = [ tarir.overlays.default ];
+
+# NixOS modules
+imports = [ tarir.nixosModules.<name> ];
 ```
 
 > [!NOTE]
 > The cache is built against tarir's nixpkgs, updated daily. With `inputs.nixpkgs.follows` or the overlay, cache hits depend on your nixpkgs being up to date.
+
+### Stable
 
 Without flakes I recommended to use an input pinning tool such as `npins`, `lon`, `unflake`, `tack`. To use unpinned:
 
@@ -35,11 +42,16 @@ tarir-src = fetchTarball "https://github.com/yukei0815/tarir/archive/main.tar.gz
 
 # then
 (import tarir-src { }).<name>
+# or for a specific system (also works in pure eval)
+(import tarir-src { system = "x86_64-linux"; }).<name>
 # or using own pkgs (may cause cache misses)
 (import tarir-src { inherit pkgs; }).<name>
 
 # with overlay: (may cause cache misses)
 nixpkgs.overlays = [ (import "${tarir-src}/overlay.nix") ];
+
+# NixOS modules
+imports = [ (import "${tarir-src}/modules.nix" { }).<name> ];
 ```
 
 ## Binary cache
