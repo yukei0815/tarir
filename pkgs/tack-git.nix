@@ -8,12 +8,12 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tack";
-  version = "2.0.0-unstable-2026-11-27";
+  version = "2.0.0-unstable-2026-11-29";
   src = fetchFromGitHub {
     owner = "manic-systems";
     repo = "tack";
-    rev = "673997981720feebb3870645932b6cfe6657db9f";
-    hash = "sha256-iRVnAKvQh5vC76QppovlxTklJf98EA+GYEY91loasy4=";
+    rev = "056d382c19034d8f17035036da280d33b684319a";
+    hash = "sha256-/vlKLlNee7ZIw95mWvyNkEI7vtgykACFGlujcIGhn6o=";
   };
 
   __structuredAttrs = true;
