@@ -1,2 +1,5 @@
 base_url = "https://yukei0815.github.io/tarir"
 title = "tarir"
+
+[extra]
+repo = "https://github.com/yukei0815/tarir"

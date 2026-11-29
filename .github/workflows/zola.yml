@@ -22,8 +22,10 @@ jobs:
 
       - uses: yukei0815/lix-quick-install-action@v6
 
-      - name: Collect package metadata
-        run: nix eval --json -f ci.nix packageList > site/packages.json
+      - name: Collect package and option metadata
+        run: |
+          nix eval --json -f ci.nix packageList > site/packages.json
+          nix eval --json -f ci.nix optionList > site/options.json
 
       - name: Build Zola + upload Pages artifact
         uses: getzola/github-pages@066755243e69f508fd1a74739fbf1a65f656c790

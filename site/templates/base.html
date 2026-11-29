@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ config.title }} {% block title %}{% endblock title %}</title>
+    <style>
+      body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 66rem; margin: 2rem auto; padding: 0 1rem; }
+      nav { display: flex; gap: 1rem; }
+      nav a[aria-current] { font-weight: bold; text-decoration: none; color: inherit; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { text-align: left; vertical-align: top; padding: .5rem .75rem; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+      td p { margin: .25rem 0 0; }
+      #search { font: inherit; width: 100%; box-sizing: border-box; padding: .5rem .75rem; margin-bottom: 1rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: .35em; }
+      code {
+        font-family: ui-monospace, monospace; font-size: .85em; overflow-wrap: anywhere;
+        padding: .15em .4em; border-radius: .35em;
+        background: color-mix(in srgb, currentColor 12%, transparent);
+        -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      }
+      pre { overflow-x: auto; padding: .6rem .75rem; border-radius: .35em; background: color-mix(in srgb, currentColor 12%, transparent); }
+      pre code { padding: 0; background: none; overflow-wrap: normal; }
+      .version { display: block; font-size: .85em; opacity: .7; white-space: nowrap; }
+      @media (max-width: 40rem) { .version { white-space: normal; } }
+      dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: .5rem 0 0; font-size: .9em; }
+      dt { opacity: .7; }
+      dd { margin: 0; min-width: 0; }
+      dd pre { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      {%- set options_url = get_url(path="@/options.md") %}
+      <a href="{{ config.base_url }}/"{% if current_path == "/" %} aria-current="page"{% endif %}>Packages</a>
+      <a href="{{ options_url }}"{% if current_path == "/options/" %} aria-current="page"{% endif %}>Options</a>
+    </nav>
+    {% block content %}{% endblock content %}
+    <script>
+      const search = document.getElementById("search");
+      const rows = [...document.querySelectorAll("tbody tr")];
+      const filter = () => {
+        const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let shown = 0;
+        for (const row of rows) {
+          const text = row.textContent.toLowerCase();
+          row.hidden = !terms.every((term) => text.includes(term));
+          shown += !row.hidden;
+        }
+        document.querySelector("table").hidden = shown === 0;
+        document.getElementById("empty").hidden = shown !== 0;
+      };
+      if (search) {
+        search.addEventListener("input", filter);
+        filter();
+      }
+    </script>
+  </body>
+</html>

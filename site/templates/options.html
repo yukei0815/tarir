@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}options{% endblock title %}
+{% block content %}
+{%- set options = load_data(path="options.json") %}
+    <h1>{{ config.title }} NixOS options</h1>
+    {%- if options %}
+    <input id="search" type="search" placeholder="Filter options…" aria-label="Filter options" autofocus>
+    <p id="empty" hidden>No options match.</p>
+    <table>
+      <thead>
+        <tr><th>Option</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        {%- for opt in options %}
+        <tr id="{{ opt.name }}">
+          <td>
+            <a href="#{{ opt.name }}"><code>{{ opt.name }}</code></a>
+            <span class="version">{{ opt.type }}</span>
+          </td>
+          <td>
+            {{ opt.description | default(value="") | markdown | safe }}
+            <dl>
+              {%- if opt.default %}
+              <dt>Default</dt><dd>
+                {%- if opt.default._type == "literalMD" %}{{ opt.default.text | markdown | safe }}
+                {%- else %}<pre><code>{{ opt.default.text }}</code></pre>
+                {%- endif %}
+              </dd>
+              {%- endif %}
+              {%- if opt.example %}
+              <dt>Example</dt><dd>
+                {%- if opt.example._type == "literalMD" %}{{ opt.example.text | markdown | safe }}
+                {%- else %}<pre><code>{{ opt.example.text }}</code></pre>
+                {%- endif %}
+              </dd>
+              {%- endif %}
+              {%- if opt.readOnly %}
+              <dt>Read-only</dt><dd>yes</dd>
+              {%- endif %}
+              <dt>Declared in</dt>
+              <dd>
+                {%- for decl in opt.declarations %}
+                <a href="{{ config.extra.repo }}/blob/main/{{ decl }}"><code>{{ decl }}</code></a>
+                {%- endfor %}
+              </dd>
+            </dl>
+          </td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {%- else %}
+    <p>No modules yet.</p>
+    {%- endif %}
+{% endblock content %}
