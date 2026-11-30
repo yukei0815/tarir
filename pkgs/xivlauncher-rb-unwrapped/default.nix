@@ -17,13 +17,13 @@
 }:
 buildDotnetModule (finalAttrs: {
   pname = "XIVLauncher-rb";
-  version = "1.4.0.12";
+  version = "1.4.0.13";
 
   src = fetchFromGitHub {
     owner = "rankynbass";
     repo = "XIVLauncher.Core";
     tag = "rb-v${finalAttrs.version}";
-    hash = "sha256-nDcgHXjuIst8v8QD1oCl+Z5Fvi5M+WFv9RDd/kBSo6s=";
+    hash = "sha256-G7rvh4ZHzJjN4KA2MYbWSNqeFfR4fMpA65kC1VchE6k=";
     fetchSubmodules = true;
   };
 
