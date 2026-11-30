@@ -1,8 +1,8 @@
 {
-  "version": "7.3.6-1",
+  "version": "7.3.6-2",
   "modDirVersion": "7.3.6",
-  "rev": "1344cd6dc2648ea3482c6efadab8e6a09229e56c",
-  "hash": "sha256-AnrlNw28RcbYOvEMHuBwTwUYqSfdk2VmSnDt0RYSxD0=",
+  "rev": "ac0b5549543813131364432464c1a18cac49d04d",
+  "hash": "sha256-JuPbICn8oYvAlpsxnMIKztDOWNIrfkRM6V5aQrSQq/U=",
   "patches": [
     {
       "url": "https://github.com/CachyOS/linux/commit/96f023bb8c13bbe6662f28da97cf5b5787e58fe1.patch",
