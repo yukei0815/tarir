@@ -1,12 +1,12 @@
 {
-  "version": "7.3.6-2",
-  "modDirVersion": "7.3.6",
-  "rev": "ac0b5549543813131364432464c1a18cac49d04d",
-  "hash": "sha256-JuPbICn8oYvAlpsxnMIKztDOWNIrfkRM6V5aQrSQq/U=",
+  "version": "7.3.7-2",
+  "modDirVersion": "7.3.7",
+  "rev": "8644de43d5da4ed748f5d3259db789af2a14c99b",
+  "hash": "sha256-jCbhMgFSq+8AtwnIGSegzR6XDpVuZ5CVcYFOyjsL4wM=",
   "patches": [
     {
       "url": "https://github.com/CachyOS/linux/commit/96f023bb8c13bbe6662f28da97cf5b5787e58fe1.patch",
-      "hash": "sha256-fiO8aHXJCEE0uojBFMCCt5QBEZk3QGSB8a5shfaXwcA="
+      "hash": "sha256-7TJSK8WUA+jst8vFdr8tphbaTj4NV4fU2Nk1No9/XW8="
     },
     {
       "url": "https://raw.githubusercontent.com/nanomatters/linux-salkim/cc505e2b678cecd377c4054e6a04fb89171cd2c6/linux-salkim-7.3/local-0018-amdgpu-preserve-dp-vrr-range-extension.patch",
