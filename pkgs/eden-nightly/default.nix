@@ -117,6 +117,11 @@ edenStdenv.mkDerivation (finalAttrs: {
     hash = "sha256-X3/P/+dF83tzvNZV3NhyafGT3ypDTvH5my5twO6tngw=";
   };
 
+  patches = [
+    # upstream switched to the OpenSSL 4-only SSL_set1_dnsname/SSL_set1_ipaddr
+    ./openssl-3-compat.patch
+  ];
+
   strictDeps = true;
   __structuredAttrs = true;
 
