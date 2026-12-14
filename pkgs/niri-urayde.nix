@@ -26,13 +26,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "niri-urayde";
-  version = "26.04-unstable-2026-12-05";
+  version = "26.04-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "urayde";
     repo = "niri";
-    rev = "447817c665d64b2d1402064922cebad77fdd16a7";
-    hash = "sha256-l9HOoq7WmYvc7bKaEdP4wj1XE6nkDXO8i2If5tWg5G8=";
+    rev = "39d57cdbe720baeb5da094934568121ef5e8344d";
+    hash = "sha256-Qtet8q7OpvSK0K25yj8ZfWHU/VxwCylDUZjDLbSa+b0=";
   };
 
   outputs = [
@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'niri' "$out/bin/niri"
   '';
 
-  cargoHash = "sha256-sicgDMav29cU+zwj5GrTNyize2GXQFGvsbHhGlXswg0=";
+  cargoHash = "sha256-9weWtUTc9HAgynOe2YXuHFgB42095yXhQb/gDnxcRTA=";
 
   nativeBuildInputs = [
     installShellFiles
