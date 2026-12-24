@@ -44,7 +44,7 @@ let
   optionList =
     let
       modules = import ./modules.nix {
-        tarirpkgs.${pkgs.stdenv.hostPlatform.system} = tarirpkgs;
+        tarirpkgsBySystem.${pkgs.stdenv.hostPlatform.system} = tarirpkgs;
       };
       eval = lib.evalModules {
         modules = builtins.attrValues modules ++ [
