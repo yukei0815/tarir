@@ -8,17 +8,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tack";
-  version = "2.0.0-unstable-2026-12-21";
+  version = "2.0.0-unstable-2026-12-24";
   src = fetchFromGitHub {
     owner = "manic-systems";
     repo = "tack";
-    rev = "1b6636b17927411eb72786824c9af72eccc380fc";
-    hash = "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=";
+    rev = "1e4e4decf0a7ce63eaa5987d8d742f1f25155f05";
+    hash = "sha256-+gQDWkl4fR7eLwWRKIixNNaC0oUysghLT9Qp5DIqyHk=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-LThQnSegduVYgEZABbjaCJiZCY87+5mlBxV22YmiPoc=";
+  cargoHash = "sha256-WfHyvhv4b+Tt528Sgh2knnVwJEBkmexAQBS5EnMDJK8=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ zstd ];
