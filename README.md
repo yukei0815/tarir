@@ -4,16 +4,11 @@
 
 ## Package list
 
-| Package | Description |
-| --- | --- |
-| [`niri-urayde`](https://github.com/urayde/niri) | niri compositor fork with extra features such as `tearing-protocol` and `explicit-sync` |
-| [`xivlauncher-rb`](https://github.com/rankynbass/XIVLauncher.Core) | `xivlauncher` fork with many extra linux patches. Package can add proton into the environment. `.override { extraCompatPackages = [ pkgs.proton-ge-bin ]; }` |
-| [`eden-nightly`](https://git.eden-emu.dev/eden-ci/nightly/releases) | `eden` emulator nightly releases with optional support for PGO and march built optimization |
-| `eden-nightly-zen4-pgo` | `eden` nightly built for zen4 with PGO |
-| [`linux-salkim-latest`](https://github.com/nanomatters/kernel-salkim) | Linux kernel with experimental amdgpu fixes. `boot.kernelPackages = pkgs.linuxPackagesFor tarir.packages.${system}.linux-salkim-latest;` |
-
+See <https://yukei0815.github.io/tarir/>
 
 ## Usage
+
+### Flake
 
 ```nix
 # flake input
@@ -23,10 +18,15 @@ inputs.tarir.url = "github:yukei0815/tarir";
 tarir.packages.${system}.<name>
 # or with overlay: (May cause cache misses)
 nixpkgs.overlays = [ tarir.overlays.default ];
+
+# NixOS modules
+imports = [ tarir.nixosModules.<name> ];
 ```
 
 > [!NOTE]
 > The cache is built against tarir's nixpkgs, updated daily. With `inputs.nixpkgs.follows` or the overlay, cache hits depend on your nixpkgs being up to date.
+
+### Stable
 
 Without flakes I recommended to use an input pinning tool such as `npins`, `lon`, `unflake`, `tack`. To use unpinned:
 
@@ -35,11 +35,16 @@ tarir-src = fetchTarball "https://github.com/yukei0815/tarir/archive/main.tar.gz
 
 # then
 (import tarir-src { }).<name>
+# or for a specific system (also works in pure eval)
+(import tarir-src { system = "x86_64-linux"; }).<name>
 # or using own pkgs (may cause cache misses)
 (import tarir-src { inherit pkgs; }).<name>
 
 # with overlay: (may cause cache misses)
 nixpkgs.overlays = [ (import "${tarir-src}/overlay.nix") ];
+
+# NixOS modules
+imports = [ (import "${tarir-src}/modules.nix" { }).<name> ];
 ```
 
 ## Binary cache

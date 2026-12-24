@@ -108,6 +108,7 @@ buildDotnetModule (finalAttrs: {
 
   meta = {
     description = "Custom launcher for FFXIV";
+    longDescription = "Fork with many extra linux patches.";
     homepage = "https://github.com/rankynbass/XIVLauncher.Core";
     license = lib.licenses.gpl3;
     maintainers = [ { name = "yukei"; } ];

@@ -1,2 +1,5 @@
 result
 .envrc
+site/options.json
+site/packages.json
+site/public

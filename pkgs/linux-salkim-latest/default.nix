@@ -40,6 +40,10 @@ in
     extraMeta = {
       branch = lib.versions.majorMinor version;
       description = "Linux stable kernel with amdgpu fixes and backports";
+      longDescription = ''
+        <br>Usage:
+        `boot.kernelPackages = pkgs.linuxPackagesFor tarir.packages.''${system}.linux-salkim-latest;`
+      '';
       homepage = "https://github.com/nanomatters/kernel-salkim";
       maintainers = [ { name = "yukei"; } ];
     };

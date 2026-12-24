@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}packages{% endblock title %}
+{% block content %}
+{%- set packages = load_data(path="packages.json") %}
+    <h1>{{ config.title }} packages</h1>
+    <input id="search" type="search" placeholder="Filter packages…" aria-label="Filter packages" autofocus>
+    <p id="empty" hidden>No packages match.</p>
+    <table>
+      <thead>
+        <tr><th>Package</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        {%- for pkg in packages %}
+        <tr id="{{ pkg.name }}">
+          <td>
+            <a href="{{ pkg.homepage }}"><code>{{ pkg.name }}</code></a>
+            <span class="version">{{ pkg.version }}</span>
+          </td>
+          <td>
+            {{ pkg.description }}.
+            {%- if pkg.longDescription %} {{ pkg.longDescription | markdown(inline=true) | safe }}
+            {%- endif %}
+          </td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+{% endblock content %}
