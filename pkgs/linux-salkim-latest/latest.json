@@ -1,8 +1,8 @@
 {
-  "version": "7.4.0-1",
+  "version": "7.4.0-2",
   "modDirVersion": "7.4.0",
-  "rev": "a0d0c3a7f0cf074ca7b8b8eeb8ab9f3376d5843d",
-  "hash": "sha256-8qV2MqxgPIkwtgkpzZ0dua73o7+Rh6IL+X/AARcTW7A=",
+  "rev": "ff728be579e1e0b9bfab10f5adc47bd5b5642642",
+  "hash": "sha256-pNDsDJGpDlXy4u061tNocOJ7rn/4sOYJwTBEjNckKkc=",
   "patches": [
     {
       "url": "https://raw.githubusercontent.com/nanomatters/linux-salkim/9b43f5daf682f81611d71c2f8efd42fe85997a40/linux-salkim-7.4/local-0018-amdgpu-preserve-dp-vrr-range-extension.patch",
