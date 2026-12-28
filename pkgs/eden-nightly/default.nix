@@ -107,14 +107,14 @@ in
 
 edenStdenv.mkDerivation (finalAttrs: {
   pname = "eden-unstable";
-  version = "0.2.1-unstable-2026-12-11";
+  version = "0.2.1-unstable-2026-12-17";
 
   src = fetchFromGitea {
     domain = "git.eden-emu.dev";
     owner = "eden-emu";
     repo = "eden";
-    rev = "e6bedeeef9934bb639294124d77bb8c50a64b37e";
-    hash = "sha256-X3/P/+dF83tzvNZV3NhyafGT3ypDTvH5my5twO6tngw=";
+    rev = "8aeb5cdd3d727b3040d5da1f230b005f35a3c577";
+    hash = "sha256-WyNLFJJHHPJ9RKvrKFWT3rA+o+LFn9VWgWqUDqPffj4=";
   };
 
   patches = [
