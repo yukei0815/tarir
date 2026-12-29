@@ -23,7 +23,7 @@
   lz4,
   nlohmann_json,
   oaknut,
-  openssl,
+  openssl_4_1,
   overrideCC,
   pipewire,
   pkg-config,
@@ -107,19 +107,18 @@ in
 
 edenStdenv.mkDerivation (finalAttrs: {
   pname = "eden-unstable";
-  version = "0.2.1-unstable-2026-12-11";
+  version = "0.2.1-unstable-2026-12-22";
 
   src = fetchFromGitea {
     domain = "git.eden-emu.dev";
     owner = "eden-emu";
     repo = "eden";
-    rev = "e6bedeeef9934bb639294124d77bb8c50a64b37e";
-    hash = "sha256-X3/P/+dF83tzvNZV3NhyafGT3ypDTvH5my5twO6tngw=";
+    rev = "8bc56280e7287cc887479d5a2821858e279c67d8";
+    hash = "sha256-QOIIVt+fDNK9Vl3PjKV5IcaaxEjx3YcXMe7HnMqi+IU=";
   };
 
   patches = [
-    # upstream switched to the OpenSSL 4-only SSL_set1_dnsname/SSL_set1_ipaddr
-    ./openssl-3-compat.patch
+    #  ./fortify-cstring.patch
   ];
 
   strictDeps = true;
@@ -141,6 +140,7 @@ edenStdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    openssl_4_1 # Ordered first to build with openssl4 instead of propagated openssl3 from qtbase,quazip
     boost
     cpp-jwt
     cubeb
@@ -155,7 +155,6 @@ edenStdenv.mkDerivation (finalAttrs: {
     # intentionally omitted: LLVM - heavy, only used for stack traces in the debugger
     lz4
     nlohmann_json # for cpp-jwt
-    openssl
     qt6.qtbase
     qt6.qtmultimedia
     qt6.qtwayland
@@ -224,6 +223,11 @@ edenStdenv.mkDerivation (finalAttrs: {
 
     (lib.cmakeBool "hydrocarbon_FORCE_BUNDLED" true)
     (lib.cmakeFeature "hydrocarbon_CUSTOM_DIR" "${hydrocarbon}")
+  ]
+  ++ lib.optionals useLLVM [
+    # nixpkgs' Qt adds -fPIC to its consumers' COMPILE_OPTIONS. Unless every target has it,
+    # CMake builds separate C++ module BMIs for them and clang segfaults importing the mix
+    (lib.cmakeFeature "CMAKE_PROJECT_INCLUDE" "${./qt-fpic.cmake}")
   ]
   ++ lib.optionals enablePGO [
     (lib.cmakeFeature "CMAKE_C_FLAGS" pgoFlags)
